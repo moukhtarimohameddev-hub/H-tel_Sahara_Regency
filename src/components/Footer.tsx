@@ -1,3 +1,5 @@
+'use client';
+
 import { HOTEL_CONFIG, Language } from '../config/hotel';
 import { Translations } from '../i18n/translations';
 

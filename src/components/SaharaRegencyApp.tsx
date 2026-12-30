@@ -1,32 +1,35 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { Language, RoomCategoryConfig } from './config/hotel';
-import { TRANSLATIONS } from './i18n/translations';
-import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { RoomsSection } from './components/RoomsSection';
+import { Language, RoomCategoryConfig } from '@/src/config/hotel';
+import { TRANSLATIONS } from '@/src/i18n/translations';
+import { Header } from '@/src/components/Header';
+import { HeroSection } from '@/src/components/HeroSection';
+import { RoomsSection } from '@/src/components/RoomsSection';
 import {
   ExperienceSections,
   HotelIntroSection,
-} from './components/ExperienceSections';
-import { GallerySection } from './components/GallerySection';
+} from '@/src/components/ExperienceSections';
+import { GallerySection } from '@/src/components/GallerySection';
 import {
   InquiryContactSection,
   InquiryPrefill,
-} from './components/InquiryContactSection';
-import { Footer } from './components/Footer';
-import { SourcesModal } from './components/SourcesModal';
+} from '@/src/components/InquiryContactSection';
+import { Footer } from '@/src/components/Footer';
+import { SourcesModal } from '@/src/components/SourcesModal';
 
-export default function App() {
-  const [lang, setLang] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const param = new URLSearchParams(window.location.search).get('lang');
-      if (param === 'fr' || param === 'en' || param === 'ar') return param;
-    }
-    return 'fr';
-  });
-
+export function SaharaRegencyApp() {
+  const [lang, setLang] = useState<Language>('fr');
   const [prefill, setPrefill] = useState<InquiryPrefill | null>(null);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+
+  // Sync optional ?lang= query param after mount to keep SSR hydration deterministic
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get('lang');
+    if (param === 'fr' || param === 'en' || param === 'ar') {
+      setLang(param);
+    }
+  }, []);
 
   const t = TRANSLATIONS[lang];
 

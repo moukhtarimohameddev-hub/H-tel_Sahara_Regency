@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { Language, ROOM_CATEGORIES, RoomCategoryConfig } from '../config/hotel';

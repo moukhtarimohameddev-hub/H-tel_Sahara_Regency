@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { PlateVariant } from '../config/hotel';
 
@@ -13,88 +15,87 @@ interface EditorialPlateProps {
 }
 
 /**
- * Generated high-resolution photography mapped strictly without duplicating
- * photos across sibling cards. Unphotographed categories retain our bespoke
- * architectural linework plates until official hotel photos are supplied.
+ * Generated high-resolution photography served from /public/images/ so every
+ * visible slot resolves identically in Next.js dev, production, and Vercel.
  */
 const VARIANT_IMAGES: Partial<Record<PlateVariant, { src: string; alt: string; position?: string }>> = {
   'hero-lagoon': {
-    src: '/src/assets/images/hero_dakhla_lagoon_1798646645899.jpg',
+    src: '/images/hero_dakhla_lagoon_1798646645899.jpg',
     alt: 'Dakhla lagoon at golden hour with desert peninsula horizon',
     position: 'object-center',
   },
   'hero-architecture': {
-    src: '/src/assets/images/hotel_facade_dusk_1798646646508.jpg',
+    src: '/images/hotel_facade_dusk_1798646646508.jpg',
     alt: 'Contemporary Moroccan hotel facade concept at blue hour dusk',
     position: 'object-center',
   },
   'hero-dunes': {
-    src: '/src/assets/images/dakhla_white_dune_1798646647337.jpg',
+    src: '/images/dakhla_white_dune_1798646647337.jpg',
     alt: 'La Dune Blanche meeting the turquoise lagoon in Dakhla, Morocco',
     position: 'object-center',
   },
   'intro-facade': {
-    src: '/src/assets/images/hotel_facade_dusk_1798646646508.jpg',
+    src: '/images/hotel_facade_dusk_1798646646508.jpg',
     alt: 'Exterior architectural concept on a palm-lined avenue at dusk',
     position: 'object-center',
   },
   'intro-courtyard': {
-    src: '/src/assets/images/dining_moroccan_lounge_1798646647709.jpg',
+    src: '/images/dining_moroccan_lounge_1798646647709.jpg',
     alt: 'Contemporary Moroccan arched dining interior concept',
     position: 'object-center',
   },
   'room-standard': {
-    src: '/src/assets/images/room_standard_dakhla_1798646941504.jpg',
+    src: '/images/room_standard_dakhla_1798646941504.jpg',
     alt: 'Standard Room Moroccan interior concept with coastal daylight',
     position: 'object-center',
   },
   'room-junior': {
-    src: '/src/assets/images/suite_moroccan_interior_1798646646507.jpg',
+    src: '/images/suite_moroccan_interior_1798646646507.jpg',
     alt: 'Junior Suite Moroccan interior concept overlooking coastal light',
     position: 'object-center',
   },
   'room-senior': {
-    src: '/src/assets/images/suite_senior_lounge_1798646941920.jpg',
+    src: '/images/suite_senior_lounge_1798646941920.jpg',
     alt: 'Senior Suite living room and adjoining bedroom concept overlooking the lagoon',
     position: 'object-center',
   },
   'dining-restaurant': {
-    src: '/src/assets/images/dining_moroccan_lounge_1798646647709.jpg',
+    src: '/images/dining_moroccan_lounge_1798646647709.jpg',
     alt: 'Hotel restaurant concept with arched walls and brass pendant lights',
     position: 'object-center',
   },
   'dining-terrace': {
-    src: '/src/assets/images/rooftop_pool_terrace_1798646646861.jpg',
+    src: '/images/rooftop_pool_terrace_1798646646861.jpg',
     alt: 'Rooftop terrace and sunset pool overlooking Dakhla bay',
     position: 'object-center',
   },
   'pool-rooftop': {
-    src: '/src/assets/images/rooftop_pool_terrace_1798646646861.jpg',
+    src: '/images/rooftop_pool_terrace_1798646646861.jpg',
     alt: 'Rooftop swimming pool concept illuminated by brass lanterns at sunset',
     position: 'object-center',
   },
   'events-hall': {
-    src: '/src/assets/images/conference_hall_moroccan_1798646942457.jpg',
+    src: '/images/conference_hall_moroccan_1798646942457.jpg',
     alt: 'Contemporary Moroccan conference hall concept set up for corporate meetings',
     position: 'object-center',
   },
   'dest-dune': {
-    src: '/src/assets/images/dakhla_white_dune_1798646647337.jpg',
+    src: '/images/dakhla_white_dune_1798646647337.jpg',
     alt: 'La Dune Blanche curving into the shallow waters of Dakhla Lagoon',
     position: 'object-center',
   },
   'dest-lagoon': {
-    src: '/src/assets/images/hero_dakhla_lagoon_1798646645899.jpg',
+    src: '/images/hero_dakhla_lagoon_1798646645899.jpg',
     alt: 'Tranquil waters of Dakhla Lagoon at golden hour',
     position: 'object-left',
   },
   'dest-desert': {
-    src: '/src/assets/images/dakhla_desert_trails_1798646942545.jpg',
+    src: '/images/dakhla_desert_trails_1798646942545.jpg',
     alt: 'Golden Sahara desert ridges and 4x4 trails near Dakhla',
     position: 'object-center',
   },
   'dest-atlantic': {
-    src: '/src/assets/images/dakhla_atlantic_coast_1798646943216.jpg',
+    src: '/images/dakhla_atlantic_coast_1798646943216.jpg',
     alt: 'Sandstone cliffs and deep navy Atlantic Ocean waves along Dakhla peninsula',
     position: 'object-center',
   },

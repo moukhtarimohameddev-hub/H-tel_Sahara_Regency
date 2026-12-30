@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-react';
 import { GALLERY_ITEMS, GalleryItemConfig, Language } from '../config/hotel';

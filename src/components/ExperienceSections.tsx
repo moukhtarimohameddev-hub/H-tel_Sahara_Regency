@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { HOTEL_CONFIG, Language } from '../config/hotel';
 import { Translations } from '../i18n/translations';

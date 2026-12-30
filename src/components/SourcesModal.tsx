@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { Language, VERIFICATION_MATRIX } from '../config/hotel';
