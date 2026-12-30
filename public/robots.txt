@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update domain URL upon production deployment on Vercel
+Sitemap: https://sahararegency-dakhla.example/sitemap.xml

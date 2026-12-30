@@ -1,0 +1,6 @@
+{
+  "name": "Sahara Regency Dakhla",
+  "description": "Site vitrine multilingue (FR/EN/AR) de l'Hôtel Sahara Regency à Dakhla, Maroc — présentation institutionnelle, chambres et suites, services, destination Dakhla et demandes de réservation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
